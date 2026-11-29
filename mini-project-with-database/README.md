@@ -22,7 +22,7 @@ optionally with a `data:image/jpeg;base64,` prefix) and `top_k` (number of label
 default 5). It returns `model` and a list of `predictions`, each with `label` and `confidence`.
 
 `/v1/conversation` takes a JSON body with `messages` (a list of messages with `role` set to
-`system`, `user` or `assistant` and `content`, where the last one must be from `user`) and
+`system`, `user` or `assistant` and `content`) and
 `max_new_tokens` (1 to 512, default 128). It returns `model` and `message`, which is the
 assistant's reply with `role` and `content`. The server is stateless, so the client sends
 the whole conversation history with each request.
@@ -85,8 +85,8 @@ Interactive API docs are served at `/docs` on port 8000 of the server computer.
 
 The client is a Jupyter notebook, `client/client.ipynb`, with cells that test each endpoint:
 `GET /`, `/v1/image_classify` (`horse.jpeg` from the client folder and an invalid image),
-`/v1/conversation` (the fixed question "What is the biggest animal in the world?" and two
-invalid requests), a wrong API key (401), the rate limit (429) and `/v1/usage`.
+`/v1/conversation` (the fixed question "What is the biggest animal in the world?" and an
+empty message list, which gives 422), a wrong API key (401), the rate limit (429) and `/v1/usage`.
 
 1. Install the dependencies:
 

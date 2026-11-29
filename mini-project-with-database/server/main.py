@@ -163,9 +163,6 @@ async def conversation(
     start = time.perf_counter()
     status_code = 200
     try:
-        if req.messages[-1].role != "user":
-            raise HTTPException(status_code=400, detail="The last message must have role 'user'")
-
         messages = [m.model_dump() for m in req.messages]
         reply = await asyncio.to_thread(run_conversation, messages, req.max_new_tokens)
         return {"model": LLM_MODEL, "message": {"role": "assistant", "content": reply}}
