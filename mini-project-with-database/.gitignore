@@ -1,5 +1,4 @@
 .env
 *.db
 database/
-data/
 .DS_Store
